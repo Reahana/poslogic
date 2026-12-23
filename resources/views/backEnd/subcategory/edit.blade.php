@@ -230,7 +230,7 @@
 </script>
 
 <script type="text/javascript">
-    document.forms["editForm"].elements["subcategorytype"].value = "{{$edit_data->subcategorytype}}";
+    {{--document.forms["editForm"].elements["subcategorytype"].value = "{{$edit_data->subcategorytype}}";--}}
     document.forms["editForm"].elements["category_id"].value = "{{$edit_data->category_id}}";
 </script>
 <!-- /.content -->
