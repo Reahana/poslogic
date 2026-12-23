@@ -375,7 +375,7 @@
             <!-- col end -->
             <div class="col-sm-12 mb-3">
               <div class="form-group">
-                <label for="short_description" class="form-label">Short Description (২-৩ লাইন)</label>
+                <label for="short_description" class="form-label">Short Description </label>
                 <textarea name="short_description" id="short_description" rows="3" class="form-control @error('short_description') is-invalid @enderror">{{ old('short_description') }}</textarea>
                 @error('short_description')
                 <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
@@ -400,14 +400,14 @@
 
             <div class="col-sm-6 mb-3">
               <div class="form-group">
-                <label for="features" class="form-label">Features (প্রতি লাইনে একটা)</label>
+                <label for="features" class="form-label">Features </label>
                 <textarea name="features" id="features" rows="5" class="form-control @error('features') is-invalid @enderror">{{ old('features') }}</textarea>
               </div>
             </div>
             <!-- col end -->
             <div class="col-sm-6 mb-3">
               <div class="form-group">
-                <label for="benefits" class="form-label">Benefits (প্রতি লাইনে একটা)</label>
+                <label for="benefits" class="form-label">Benefits </label>
                 <textarea name="benefits" id="benefits" rows="5" class="form-control @error('benefits') is-invalid @enderror">{{ old('benefits') }}</textarea>
               </div>
             </div>
@@ -468,7 +468,7 @@
             <!-- col end -->
             <div class="col-sm-12 mb-3">
               <div class="form-group">
-                <label for="meta_description" class="form-label">Meta Description (১৫০-১৬০ অক্ষর)</label>
+                <label for="meta_description" class="form-label">Meta Description </label>
                 <textarea name="meta_description" id="meta_description" rows="3" class="form-control @error('meta_description') is-invalid @enderror">{{ old('meta_description') }}</textarea>
                 @error('meta_description')
                 <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
@@ -502,7 +502,7 @@
             <!-- col end -->
             <div class="col-sm-4">
               <div class="form-group mb-3">
-                <label for="canonical_url" class="form-label">Canonical URL (সাধারণত ফাঁকা)</label>
+                <label for="canonical_url" class="form-label">Canonical URL </label>
                 <input type="text" class="form-control @error('canonical_url') is-invalid @enderror" name="canonical_url" value="{{ old('canonical_url') }}" id="canonical_url" />
                 @error('canonical_url')
                 <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
@@ -512,7 +512,7 @@
             <!-- col end -->
             <div class="col-sm-4">
               <div class="form-group mb-3">
-                <label for="og_image" class="form-label">OG Image (ফাঁকা থাকলে প্রথম ছবি)</label>
+                <label for="og_image" class="form-label">OG Image </label>
                 <input type="text" class="form-control @error('og_image') is-invalid @enderror" name="og_image" value="{{ old('og_image') }}" id="og_image" />
                 @error('og_image')
                 <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
