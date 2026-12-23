@@ -2,7 +2,7 @@
 @section('title','Product Manage')
 @section('content')
 <div class="container-fluid">
-    
+
     <!-- start page title -->
     <div class="row">
         <div class="col-12">
@@ -13,8 +13,8 @@
                 <h4 class="page-title">Product Manage</h4>
             </div>
         </div>
-    </div>       
-    <!-- end page title --> 
+    </div>
+    <!-- end page title -->
    <div class="row">
     <div class="col-12">
         <div class="card">
@@ -24,7 +24,7 @@
                         <ul class="action2-btn">
                             <li><a href="{{route('products.update_deals',['status'=>1])}}" class="btn rounded-pill btn-success hotdeal_update"><i class="fe-thumbs-up"></i> Deal</a></li>
                             <li><a href="{{route('products.update_deals',['status'=>0])}}" class="btn  rounded-pill btn-danger hotdeal_update"><i class="fe-thumbs-down"></i> Deal</a></li>
-                            
+
                             <li><a href="{{route('products.update_status',['status'=>1])}}" class="btn rounded-pill btn-primary update_status"><i class="fe-thumbs-up"></i> Active</a></li>
                             <li><a href="{{route('products.update_status',['status'=>0])}}" class="btn  rounded-pill btn-warning update_status"><i class="fe-thumbs-down"></i> Inactive</a></li>
                         </ul>
@@ -54,8 +54,8 @@
                             <th style="width:14%">Deal & Feature</th>
                             <th style="width:8%">Status</th>
                         </tr>
-                    </thead>               
-                
+                    </thead>
+
                     <tbody>
                         @foreach($data as $key=>$value)
                         <tr>
@@ -64,20 +64,20 @@
                             <td>
                                 <div class="button-list custom-btn-list">
                                     @if($value->status == 1)
-                                    <form method="post" action="{{route('products.inactive')}}" class="d-inline"> 
+                                    <form method="post" action="{{route('products.inactive')}}" class="d-inline">
                                     @csrf
-                                    <input type="hidden" value="{{$value->id}}" name="hidden_id">       
+                                    <input type="hidden" value="{{$value->id}}" name="hidden_id">
                                     <button type="button" class="change-confirm" title="Active"><i class="fe-thumbs-down"></i></button></form>
                                     @else
                                     <form method="post" action="{{route('products.active')}}" class="d-inline">
                                         @csrf
-                                    <input type="hidden" value="{{$value->id}}" name="hidden_id">        
+                                    <input type="hidden" value="{{$value->id}}" name="hidden_id">
                                     <button type="button" class="change-confirm" title="Inactive"><i class="fe-thumbs-up"></i></button></form>
                                     @endif
 
                                     <a href="{{route('products.edit',$value->id)}}" title="Edit"><i class="fe-edit"></i></a>
 
-                                    <form method="post" action="{{route('products.destroy')}}" class="d-inline">        
+                                    <form method="post" action="{{route('products.destroy')}}" class="d-inline">
                                         @csrf
                                     <input type="hidden" value="{{$value->id}}" name="hidden_id">
                                     <button type="submit" class="delete-confirm" title="Delete"><i class="fe-trash-2"></i></button></form>
@@ -112,7 +112,7 @@ $(document).ready(function(){
     $(".checkall").on('change',function(){
       $(".checkbox").prop('checked',$(this).is(":checked"));
     });
-    
+
     $(document).on('click', '.hotdeal_update', function(e){
         e.preventDefault();
         var url = $(this).attr('href');
@@ -164,33 +164,9 @@ $(document).ready(function(){
            }
         });
     });
-    $(document).on('click', '.update_status', function(e){
-        e.preventDefault();
-        var url = $(this).attr('href');
-        var product = $('input.checkbox:checked').map(function(){
-          return $(this).val();
-        });
-        var product_ids=product.get();
-        if(product_ids.length ==0){
-            toastr.error('Please Select A Product First !');
-            return ;
-        }
-        $.ajax({
-           type:'GET',
-           url:url,
-           data:{product_ids},
-           success:function(res){
-               if(res.status=='success'){
-                toastr.success(res.message);
-                window.location.reload();
-            }else{
-                toastr.error('Failed something wrong');
-            }
-           }
-        });
-    });
+
     
-    
+
 })
 </script>
 @endsection
