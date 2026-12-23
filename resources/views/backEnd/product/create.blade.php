@@ -225,7 +225,7 @@
             <div class="col-sm-6">
               <div class="form-group mb-3">
                 <label for="pro_video" class="form-label">Product Video (Optional)</label>
-                <input type="text" class="form-control @error('pro_video') is-invalid @enderror" name="pro_unit" value="{{ old('pro_video') }}" id="pro_video" />
+                <input type="text" class="form-control @error('pro_video') is-invalid @enderror" name="pro_video" value="{{ old('pro_video') }}" id="pro_video" />
                 @error('pro_video')
                 <span class="invalid-feedback" role="alert">
                   <strong>{{ $message }}</strong>
@@ -385,18 +385,18 @@
             <!-- col end -->
 
 
-            <div class="col-sm-12 mb-3">
-              <div class="form-group">
-                <label for="description" class="form-label">Description *</label>
-                <textarea name="description" rows="6" class="summernote form-control @error('description') is-invalid @enderror" required></textarea>
-                @error('description')
-                <span class="invalid-feedback" role="alert">
-                  <strong>{{ $message }}</strong>
-                </span>
-                @enderror
+              <div class="col-sm-12 mb-3">
+                  <div class="form-group">
+                      <label for="description" class="form-label">Description *</label>
+                      <textarea name="description" rows="6" class="summernote form-control @error('description') is-invalid @enderror" required></textarea>
+                      @error('description')
+                      <span class="invalid-feedback" role="alert">
+                        <strong>{{ $message }}</strong>
+                      </span>
+                      @enderror
+                  </div>
               </div>
-            </div>
-               <!--col end -->
+              <!--col end -->
 
             <div class="col-sm-6 mb-3">
               <div class="form-group">
