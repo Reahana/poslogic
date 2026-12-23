@@ -19,8 +19,19 @@ return new class extends Migration
             $table->string('slug', 255)->default('text');
             $table->integer('subcategory_id')->unsigned()->default(0);
             $table->string('meta_title')->nullable();
-            $table->text('meta_decription')->nullable();
+            $table->text('meta_description')->nullable();       // CHANGED: বানান ঠিক
             $table->tinyInteger('status');
+
+            // NEW: SEO fields (একসাথে)
+            $table->string('h1_title')->nullable();
+            $table->string('focus_keyword', 150)->nullable();
+            $table->longText('meta_keyword')->nullable();
+            $table->text('secondary_keywords')->nullable();
+            $table->longText('page_content')->nullable();
+            $table->string('meta_robots', 50)->default('index,follow');
+            $table->string('canonical_url')->nullable();
+            $table->string('og_image')->nullable();
+
             $table->timestamps();
         });
     }

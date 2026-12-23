@@ -76,8 +76,8 @@ class ChildcategoryController extends Controller
         $input = $request->all();
 
 
-        $input['slug'] = strtolower(preg_replace('/\s+/', '-', $request->childcategoryName));
-        $input['slug'] = str_replace('/', '', $input['slug']);
+//        $input['slug'] = strtolower(preg_replace('/\s+/', '-', $request->childcategoryName));
+//        $input['slug'] = str_replace('/', '', $input['slug']);
         $input['status'] = $request->status?1:0;
         $input['meta_robots'] = $request->meta_robots ?: 'index,follow';
         $update_data->update($input);

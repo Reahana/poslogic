@@ -22,7 +22,15 @@ return new class extends Migration
             $table->string('meta_title')->nullable();
             $table->text('meta_description')->nullable();
             $table->tinyInteger('status');
-            
+            // NEW: SEO fields (একসাথে)
+            $table->string('h1_title')->nullable();
+            $table->string('focus_keyword', 150)->nullable();
+            $table->longText('meta_keyword')->nullable();
+            $table->text('secondary_keywords')->nullable();
+            $table->longText('page_content')->nullable();
+            $table->string('meta_robots', 50)->default('index,follow');
+            $table->string('canonical_url')->nullable();
+            $table->string('og_image')->nullable();
             $table->timestamps();
         });
     }

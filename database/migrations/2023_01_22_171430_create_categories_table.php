@@ -22,6 +22,8 @@ return new class extends Migration
             $table->string('meta_title')->nullable();
             $table->text('meta_description')->nullable();
             $table->tinyInteger('status');
+            $table->integer('front_view')->nullable();
+            $table->longText('meta_keyword')->nullable();
             $table->string('image_alt')->nullable();
             $table->string('h1_title')->nullable();
             $table->string('focus_keyword', 150)->nullable();

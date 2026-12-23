@@ -17,7 +17,7 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('name');
             $table->string('slug');
-            $table->integer('category_id'); 
+            $table->integer('category_id');
             $table->integer('brand_id')->nullable();
             $table->string('product_code')->unique();
             $table->integer('purchase_price');
@@ -29,6 +29,13 @@ return new class extends Migration
             $table->tinyInteger('topsale')->nullable();
             $table->tinyInteger('feature_product')->nullable();
             $table->tinyInteger('campaign_id')->nullable();
+            $table->integer('subcategory_id')->nullable();
+            $table->integer('childcategory_id')->nullable();
+            $table->string('pro_unit', 191)->nullable();
+            $table->string('pro_video')->nullable();
+            $table->tinyInteger('flashsale')->nullable();
+            $table->string('sold')->nullable();
+            $table->text('note')->nullable();
             $table->tinyInteger('status');
             $table->string('meta_title')->nullable();
             $table->string('h1_title')->nullable();

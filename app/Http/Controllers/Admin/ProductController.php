@@ -36,8 +36,8 @@ class ProductController extends Controller
         ->pluck('childcategoryName', 'id');
         return response()->json($childcategory);
     }
-    
-    
+
+
     function __construct()
     {
          $this->middleware('permission:product-list|product-create|product-edit|product-delete', ['only' => ['index','show']]);
@@ -45,8 +45,8 @@ class ProductController extends Controller
          $this->middleware('permission:product-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:product-delete', ['only' => ['destroy']]);
     }
-    
-    
+
+
     public function index(Request $request)
     {
         if($request->keyword){
@@ -88,8 +88,8 @@ class ProductController extends Controller
         $save_data = Product::create($input);
         $save_data->sizes()->attach($request->proSize);
         $save_data->colors()->attach($request->proColor);
-        
-        // image with intervention 
+
+        // image with intervention
         $images = $request->file('image');
         if($images){
             foreach ($images as $key => $image) {
@@ -104,7 +104,7 @@ class ProductController extends Controller
                 $pimage->image      = $imageUrl;
                 $pimage->save();
             }
-            
+
         }
         Toastr::success('Success','Data insert successfully');
         return redirect()->route('products.index');
@@ -118,7 +118,6 @@ class ProductController extends Controller
             'purchase_price' => 'required',
             'stock' => 'required',
             'description' => 'required',
-            // NEW: নতুন ফিল্ডের validation (সব ঐচ্ছিক)
             'meta_title'          => 'nullable|max:191',
             'h1_title'            => 'nullable|max:255',
             'model_no'            => 'nullable|max:100',
@@ -138,12 +137,11 @@ class ProductController extends Controller
         $last_id = Product::orderBy('id', 'desc')->select('id')->first();
         $last_id = $last_id ? $last_id->id + 1 : 1;
 
-        // CHANGED: except-এ নতুন array/ছবির ইনপুটগুলো যোগ হয়েছে, নাহলে এগুলো Product::create-তে চলে যাবে
         $input = $request->except([
             'image', 'files', 'proSize', 'proColor',
-            'alt_text', 'image_title', 'sort_order',          // NEW: ছবির তথ্য
-            'features', 'benefits',                           // NEW: আলাদা করে array বানাব
-            'spec_group', 'spec_name', 'spec_value',          // NEW: specifications বানাব
+            'alt_text', 'image_title', 'sort_order',
+            'features', 'benefits',
+            'spec_group', 'spec_name', 'spec_value',
         ]);
 
         $input['slug'] = strtolower(preg_replace('/[\/\s]+/', '-', $request->name . '-' . $last_id));
@@ -153,12 +151,15 @@ class ProductController extends Controller
         $input['feature_product'] = $request->feature_product ? 1 : 0;
         $input['product_code'] = 'P' . str_pad($last_id, 4, '0', STR_PAD_LEFT);
 
-        // NEW: নতুন ফিল্ডের মান
         $input['call_for_price'] = $request->call_for_price ? 1 : 0;
         $input['meta_robots']    = $request->meta_robots ?: 'index,follow';
         $input['availability_status'] = $request->availability_status ?: ($request->stock > 0 ? 'in_stock' : 'out_of_stock');
 
-        // NEW: features ও benefits (প্রতি লাইনে একটা → array)
+        // NEW: stock ০ হলে In Stock থাকতে দেবে না
+        if ((int) $request->stock <= 0 && $input['availability_status'] == 'in_stock') {
+            $input['availability_status'] = 'out_of_stock';
+        }
+
         $toLines = function ($text) {
             $lines = array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) $text)));
             return $lines ? array_values($lines) : null;
@@ -166,7 +167,6 @@ class ProductController extends Controller
         $input['features'] = $toLines($request->features);
         $input['benefits'] = $toLines($request->benefits);
 
-        // NEW: specifications (group, name, value মিলিয়ে তালিকা)
         $specs = [];
         foreach ((array) $request->spec_name as $i => $specName) {
             $specValue = $request->spec_value[$i] ?? null;
@@ -194,17 +194,16 @@ class ProductController extends Controller
                 $image->move($uploadPath, $name);
                 $imageUrl = $uploadPath . $name;
 
-                // NEW: ছবির আসল মাপ বের করা
                 $size = @getimagesize($imageUrl);
 
                 $pimage             = new Productimage();
                 $pimage->product_id = $save_data->id;
                 $pimage->image      = $imageUrl;
-                $pimage->alt_text   = $request->alt_text[$key] ?? null;       // NEW
-                $pimage->title      = $request->image_title[$key] ?? null;    // NEW
-                $pimage->sort_order = $request->sort_order[$key] ?? 0;        // NEW
-                $pimage->width      = $size[0] ?? null;                       // NEW
-                $pimage->height     = $size[1] ?? null;                       // NEW
+                $pimage->alt_text   = $request->alt_text[$key] ?? null;
+                $pimage->title      = $request->image_title[$key] ?? null;
+                $pimage->sort_order = $request->sort_order[$key] ?? 0;
+                $pimage->width      = $size[0] ?? null;
+                $pimage->height     = $size[1] ?? null;
                 $pimage->save();
             }
         }
@@ -232,71 +231,35 @@ class ProductController extends Controller
         return view('backEnd.product.price_edit',compact('products'));
     }
     public function price_update(Request $request)
-{
-    $ids = $request->ids;
-    $oldPrices = $request->old_price;
-    $newPrices = $request->new_price;
-    $stocks = $request->stock;
-    foreach ($ids as $key => $id) {
-        $product = Product::select('id','name','status','old_price','new_price','stock')->find($id);
+    {
+        $ids = $request->ids;
+        $oldPrices = $request->old_price;
+        $newPrices = $request->new_price;
+        $stocks = $request->stock;
+        foreach ($ids as $key => $id) {
+            // CHANGED: availability_status যোগ হয়েছে
+            $product = Product::select('id','name','status','old_price','new_price','stock','availability_status')->find($id);
 
-        if ($product) {
-            $product->update([
-                'old_price' => $oldPrices[$key],
-                'new_price' => $newPrices[$key],
-                'stock' => $stocks[$key],
-            ]);
+            if ($product) {
+                $data = [
+                    'old_price' => $oldPrices[$key],
+                    'new_price' => $newPrices[$key],
+                    'stock' => $stocks[$key],
+                ];
+
+                // NEW: stock অনুযায়ী availability বদলানো (Pre Order / On Request ছোঁবে না)
+                if (in_array($product->availability_status, ['in_stock', 'out_of_stock', null])) {
+                    $data['availability_status'] = (int) $stocks[$key] > 0 ? 'in_stock' : 'out_of_stock';
+                }
+
+                $product->update($data);
+            }
         }
+        Toastr::success('Success','Price update successfully');
+        return redirect()->back();
     }
-    Toastr::success('Success','Price update successfully');
-    return redirect()->back();
-}
-    
-//    public function update_old(Request $request)
-//    {
-//       $this->validate($request, [
-//            'name' => 'required',
-//            'category_id' => 'required',
-//            'new_price' => 'required',
-//            'purchase_price' => 'required',
-//            'stock' => 'required',
-//            'category_id' => 'required',
-//            'description' => 'required',
-//        ]);
-//
-//        $update_data = Product::find($request->id);
-//        $input = $request->except(['image','files','proSize','proColor']);
-//        $last_id = Product::orderBy('id', 'desc')->select('id')->first();
-//        $input['slug'] = strtolower(preg_replace('/[\/\s]+/', '-', $request->name.'-'.$last_id->id));
-//        $input['status'] = $request->status?1:0;
-//        $input['topsale'] = $request->topsale?1:0;
-//        $input['feature_product'] = $request->feature_product?1:0;
-//        $input['pro_video'] = $this->getYouTubeVideoId($request->pro_video);
-//        $update_data->update($input);
-//        $update_data->sizes()->sync($request->proSize);
-//        $update_data->colors()->sync($request->proColor);
-//
-//        // image with intervention
-//        $images = $request->file('image');
-//        if($images){
-//            foreach ($images as $key => $image) {
-//                $name =  time().'-'.$image->getClientOriginalName();
-//                $name = strtolower(preg_replace('/\s+/', '-', $name));
-//            	$uploadPath = 'public/uploads/product/';
-//            	$image->move($uploadPath,$name);
-//            	$imageUrl =$uploadPath.$name;
-//
-//                $pimage             = new Productimage();
-//                $pimage->product_id = $update_data->id;
-//                $pimage->image      = $imageUrl;
-//                $pimage->save();
-//            }
-//        }
-//
-//
-//        Toastr::success('Success','Data update successfully');
-//        return redirect()->route('products.index');
-//    }
+
+
     public function update(Request $request)
     {
         $this->validate($request, [
@@ -305,8 +268,7 @@ class ProductController extends Controller
             'new_price' => 'required',
             'purchase_price' => 'required',
             'stock' => 'required',
-            'description' => 'required',                       // CHANGED: category_id-র দ্বিতীয় লাইনটা মুছেছি
-            // NEW: নতুন ফিল্ডের validation
+            'description' => 'required',
             'meta_title'          => 'nullable|max:191',
             'h1_title'            => 'nullable|max:255',
             'model_no'            => 'nullable|max:100',
@@ -325,28 +287,29 @@ class ProductController extends Controller
 
         $update_data = Product::find($request->id);
 
-        // CHANGED: except-এ নতুন নামগুলো যোগ হয়েছে
         $input = $request->except([
             'image', 'files', 'proSize', 'proColor',
-            'alt_text', 'image_title', 'sort_order',                   // NEW: নতুন ছবির তথ্য
-            'existing_alt', 'existing_title', 'existing_sort',         // NEW: আগের ছবির তথ্য
-            'features', 'benefits',                                    // NEW
-            'spec_group', 'spec_name', 'spec_value',                   // NEW
+            'alt_text', 'image_title', 'sort_order',
+            'existing_alt', 'existing_title', 'existing_sort',
+            'features', 'benefits',
+            'spec_group', 'spec_name', 'spec_value',
         ]);
 
-//        $last_id = Product::orderBy('id', 'desc')->select('id')->first();
-//        $input['slug'] = strtolower(preg_replace('/[\/\s]+/', '-', $request->name.'-'.$last_id->id));
-        $input['status'] = $request->status?1:0;
-        $input['topsale'] = $request->topsale?1:0;
-        $input['feature_product'] = $request->feature_product?1:0;
+        // slug ইচ্ছা করে বদলানো হচ্ছে না (SEO-র জন্য URL ঠিক রাখতে)
+        $input['status'] = $request->status ? 1 : 0;
+        $input['topsale'] = $request->topsale ? 1 : 0;
+        $input['feature_product'] = $request->feature_product ? 1 : 0;
         $input['pro_video'] = $this->getYouTubeVideoId($request->pro_video);
 
-        // NEW: নতুন ফিল্ডের মান
         $input['call_for_price'] = $request->call_for_price ? 1 : 0;
         $input['meta_robots']    = $request->meta_robots ?: 'index,follow';
         $input['availability_status'] = $request->availability_status ?: ($request->stock > 0 ? 'in_stock' : 'out_of_stock');
 
-        // NEW: features ও benefits (প্রতি লাইনে একটা → array)
+        // NEW: stock ০ হলে In Stock থাকতে দেবে না
+        if ((int) $request->stock <= 0 && $input['availability_status'] == 'in_stock') {
+            $input['availability_status'] = 'out_of_stock';
+        }
+
         $toLines = function ($text) {
             $lines = array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) $text)));
             return $lines ? array_values($lines) : null;
@@ -354,7 +317,6 @@ class ProductController extends Controller
         $input['features'] = $toLines($request->features);
         $input['benefits'] = $toLines($request->benefits);
 
-        // NEW: specifications
         $specs = [];
         foreach ((array) $request->spec_name as $i => $specName) {
             $specValue = $request->spec_value[$i] ?? null;
@@ -372,7 +334,7 @@ class ProductController extends Controller
         $update_data->sizes()->sync($request->proSize);
         $update_data->colors()->sync($request->proColor);
 
-        // NEW: আগের ছবির alt text, title, sort order আপডেট
+        // আগের ছবির alt text, title, sort order আপডেট
         foreach ((array) $request->existing_alt as $imgId => $alt) {
             Productimage::where('id', $imgId)
                 ->where('product_id', $update_data->id)
@@ -385,24 +347,24 @@ class ProductController extends Controller
 
         // image with intervention
         $images = $request->file('image');
-        if($images){
+        if ($images) {
             foreach ($images as $key => $image) {
-                $name =  time().'-'.$image->getClientOriginalName();
+                $name = time() . '-' . $image->getClientOriginalName();
                 $name = strtolower(preg_replace('/\s+/', '-', $name));
                 $uploadPath = 'public/uploads/product/';
-                $image->move($uploadPath,$name);
-                $imageUrl =$uploadPath.$name;
+                $image->move($uploadPath, $name);
+                $imageUrl = $uploadPath . $name;
 
-                $size = @getimagesize($imageUrl);                              // NEW
+                $size = @getimagesize($imageUrl);
 
                 $pimage             = new Productimage();
                 $pimage->product_id = $update_data->id;
                 $pimage->image      = $imageUrl;
-                $pimage->alt_text   = $request->alt_text[$key] ?? null;        // NEW
-                $pimage->title      = $request->image_title[$key] ?? null;     // NEW
-                $pimage->sort_order = $request->sort_order[$key] ?? 0;         // NEW
-                $pimage->width      = $size[0] ?? null;                        // NEW
-                $pimage->height     = $size[1] ?? null;                        // NEW
+                $pimage->alt_text   = $request->alt_text[$key] ?? null;
+                $pimage->title      = $request->image_title[$key] ?? null;
+                $pimage->sort_order = $request->sort_order[$key] ?? 0;
+                $pimage->width      = $size[0] ?? null;
+                $pimage->height     = $size[1] ?? null;
                 $pimage->save();
             }
         }
@@ -434,15 +396,15 @@ class ProductController extends Controller
         return redirect()->back();
     }
     public function imgdestroy(Request $request)
-    { 
+    {
         $delete_data = Productimage::find($request->id);
         File::delete($delete_data->image);
         $delete_data->delete();
         Toastr::success('Success','Data delete successfully');
         return redirect()->back();
-    } 
+    }
     public function pricedestroy(Request $request)
-    { 
+    {
         $delete_data = Productprice::find($request->id);
         $delete_data->delete();
         Toastr::success('Success','Product price delete successfully');
@@ -466,13 +428,13 @@ class ProductController extends Controller
         if (preg_match('/^[a-zA-Z0-9_-]{11}$/', $input)) {
             return $input; // Return the ID directly if it's valid
         }
-    
+
         // Regular expression to match YouTube video URLs
         $pattern = '/(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/';
-        
+
         // Execute the regex pattern
         preg_match($pattern, $input, $matches);
-        
+
         // Check if a match was found and return the video ID or null
         return isset($matches[1]) ? $matches[1] : null;
     }
