@@ -6,7 +6,7 @@
 @endsection
 @section('content')
 <div class="container-fluid">
-    
+
     <!-- start page title -->
     <div class="row">
         <div class="col-12">
@@ -17,8 +17,8 @@
                 <h4 class="page-title">Childcategory Edit</h4>
             </div>
         </div>
-    </div>       
-    <!-- end page title --> 
+    </div>
+    <!-- end page title -->
    <div class="row justify-content-center">
     <div class="col-lg-8">
         <div class="card">
@@ -26,7 +26,7 @@
                 <form action="{{route('childcategories.update')}}" method="POST" class="row" data-parsley-validate="" name="editForm"  enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" value="{{$edit_data->id}}" name="id">
-                    
+
 
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
@@ -38,7 +38,7 @@
                                     <option value="">== == == {{ $category->name }} == == ==</option>
                                         @foreach ($category->subcategories as $subcat)
                                             <option value="{{ $subcat->id }}" @if($subcat->id == $edit_data->subcategory_id) selected @endif >{{ $subcat->subcategoryName }}</option>
-                                            
+
                                         @endforeach
                                     @endforeach
                                 </optgroup>
@@ -66,6 +66,18 @@
                     <!-- col-end -->
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
+                            <label for="h1_title" class="form-label">H1 Title (ফাঁকা থাকলে Name ব্যবহার হবে)</label>
+                            <input type="text" class="form-control @error('h1_title') is-invalid @enderror" name="h1_title" value="{{ old('h1_title', $edit_data->h1_title) }}" id="h1_title">
+                            @error('h1_title')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col-end -->
+                    <div class="col-sm-12">
+                        <div class="form-group mb-3">
                             <label for="meta_title" class="form-label">Meta Title</label>
                             <input type="text" class="form-control @error('meta_title') is-invalid @enderror" name="meta_title" value="{{ $edit_data->meta_title }}" id="meta_title">
                             @error('meta_title')
@@ -75,7 +87,7 @@
                             @enderror
                         </div>
                     </div>
-                    
+
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
                             <label for="meta_description" class="form-label">Meta Description</label>
@@ -87,7 +99,7 @@
                             @enderror
                         </div>
                     </div>
-                  
+
                     <div class="col mb-3">
                         <div class="form-group">
                             <label for="status" class="d-block">Status</label>
@@ -103,9 +115,9 @@
                         </div>
                     </div>
                     <!-- col end -->
-                    
-                    
-                    
+
+
+
                     <div>
                         <input type="submit" class="btn btn-success" value="Submit">
                     </div>
@@ -130,7 +142,7 @@
 <script src="{{asset('public/backEnd/')}}/assets/libs//summernote/summernote-lite.min.js"></script>
 <script>
     $(".summernote").summernote({
-        placeholder: "Enter Your Text Here",    
+        placeholder: "Enter Your Text Here",
     });
 </script>
 
