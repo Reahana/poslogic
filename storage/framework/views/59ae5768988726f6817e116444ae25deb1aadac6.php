@@ -784,15 +784,15 @@ unset($__errorArgs, $__bag); ?>
             
               <div class="col-sm-6 mb-3">
                   <div class="form-group">
-                      <label for="features" class="form-label">Features (প্রতি লাইনে একটা)</label>
-                      <textarea name="features" id="features" rows="5" class="form-control"><?php echo e(old('features', implode("\n", $edit_data->features ?? []))); ?></textarea>
+                      <label for="features" class="form-label">Features </label>
+                      <textarea name="features" id="features" rows="5" class="form-control" placeholder="Write one feature per line"><?php echo e(old('features', implode("\n", $edit_data->features ?? []))); ?></textarea>
                   </div>
               </div>
               <!-- col end -->
               <div class="col-sm-6 mb-3">
                   <div class="form-group">
-                      <label for="benefits" class="form-label">Benefits (প্রতি লাইনে একটা)</label>
-                      <textarea name="benefits" id="benefits" rows="5" class="form-control"><?php echo e(old('benefits', implode("\n", $edit_data->benefits ?? []))); ?></textarea>
+                      <label for="benefits" class="form-label">Benefits </label>
+                      <textarea name="benefits" id="benefits" rows="5" class="form-control" placeholder="Write one benefit per line"><?php echo e(old('benefits', implode("\n", $edit_data->benefits ?? []))); ?></textarea>
                   </div>
               </div>
               <!-- col end -->
@@ -925,6 +925,9 @@ unset($__errorArgs, $__bag); ?>
                   </div>
               </div>
               <!-- col end -->
+
+
+
               <div class="col-sm-6 mb-3">
                   <div class="form-group">
                       <label for="meta_keyword" class="form-label">Meta Keyword (Optional)</label>
@@ -1081,7 +1084,7 @@ endif;
 unset($__errorArgs, $__bag); ?>
               </div>
             </div>
-            
+
             <!-- col end -->
             <div class="col-sm-3 mb-3">
               <div class="form-group">
@@ -1105,7 +1108,7 @@ unset($__errorArgs, $__bag); ?>
               </div>
             </div>
             <!-- col end -->
-            
+
             <div>
               <input type="submit" class="btn btn-success" value="Submit" />
             </div>

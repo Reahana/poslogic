@@ -1,8 +1,7 @@
-
 <?php $__env->startSection('title','Product Manage'); ?>
 <?php $__env->startSection('content'); ?>
 <div class="container-fluid">
-    
+
     <!-- start page title -->
     <div class="row">
         <div class="col-12">
@@ -13,8 +12,8 @@
                 <h4 class="page-title">Product Manage</h4>
             </div>
         </div>
-    </div>       
-    <!-- end page title --> 
+    </div>
+    <!-- end page title -->
    <div class="row">
     <div class="col-12">
         <div class="card">
@@ -24,7 +23,7 @@
                         <ul class="action2-btn">
                             <li><a href="<?php echo e(route('products.update_deals',['status'=>1])); ?>" class="btn rounded-pill btn-success hotdeal_update"><i class="fe-thumbs-up"></i> Deal</a></li>
                             <li><a href="<?php echo e(route('products.update_deals',['status'=>0])); ?>" class="btn  rounded-pill btn-danger hotdeal_update"><i class="fe-thumbs-down"></i> Deal</a></li>
-                            
+
                             <li><a href="<?php echo e(route('products.update_status',['status'=>1])); ?>" class="btn rounded-pill btn-primary update_status"><i class="fe-thumbs-up"></i> Active</a></li>
                             <li><a href="<?php echo e(route('products.update_status',['status'=>0])); ?>" class="btn  rounded-pill btn-warning update_status"><i class="fe-thumbs-down"></i> Inactive</a></li>
                         </ul>
@@ -44,7 +43,6 @@
                         <tr>
                             <th style="width:2%"><div class="form-check"><label class="form-check-label"><input type="checkbox" class="form-check-input checkall" value=""></label>
                             <th style="width:2%">SL</th>
-                                    </div></th>
                             <th style="width:10%">Action</th>
                             <th style="width:20%">Name</th>
                             <th style="width:10%">Category</th>
@@ -54,8 +52,8 @@
                             <th style="width:14%">Deal & Feature</th>
                             <th style="width:8%">Status</th>
                         </tr>
-                    </thead>               
-                
+                    </thead>
+
                     <tbody>
                         <?php $__currentLoopData = $data; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key=>$value): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                         <tr>
@@ -64,20 +62,20 @@
                             <td>
                                 <div class="button-list custom-btn-list">
                                     <?php if($value->status == 1): ?>
-                                    <form method="post" action="<?php echo e(route('products.inactive')); ?>" class="d-inline"> 
+                                    <form method="post" action="<?php echo e(route('products.inactive')); ?>" class="d-inline">
                                     <?php echo csrf_field(); ?>
-                                    <input type="hidden" value="<?php echo e($value->id); ?>" name="hidden_id">       
+                                    <input type="hidden" value="<?php echo e($value->id); ?>" name="hidden_id">
                                     <button type="button" class="change-confirm" title="Active"><i class="fe-thumbs-down"></i></button></form>
                                     <?php else: ?>
                                     <form method="post" action="<?php echo e(route('products.active')); ?>" class="d-inline">
                                         <?php echo csrf_field(); ?>
-                                    <input type="hidden" value="<?php echo e($value->id); ?>" name="hidden_id">        
+                                    <input type="hidden" value="<?php echo e($value->id); ?>" name="hidden_id">
                                     <button type="button" class="change-confirm" title="Inactive"><i class="fe-thumbs-up"></i></button></form>
                                     <?php endif; ?>
 
                                     <a href="<?php echo e(route('products.edit',$value->id)); ?>" title="Edit"><i class="fe-edit"></i></a>
 
-                                    <form method="post" action="<?php echo e(route('products.destroy')); ?>" class="d-inline">        
+                                    <form method="post" action="<?php echo e(route('products.destroy')); ?>" class="d-inline">
                                         <?php echo csrf_field(); ?>
                                     <input type="hidden" value="<?php echo e($value->id); ?>" name="hidden_id">
                                     <button type="submit" class="delete-confirm" title="Delete"><i class="fe-trash-2"></i></button></form>
@@ -113,7 +111,7 @@ $(document).ready(function(){
     $(".checkall").on('change',function(){
       $(".checkbox").prop('checked',$(this).is(":checked"));
     });
-    
+
     $(document).on('click', '.hotdeal_update', function(e){
         e.preventDefault();
         var url = $(this).attr('href');
@@ -165,34 +163,11 @@ $(document).ready(function(){
            }
         });
     });
-    $(document).on('click', '.update_status', function(e){
-        e.preventDefault();
-        var url = $(this).attr('href');
-        var product = $('input.checkbox:checked').map(function(){
-          return $(this).val();
-        });
-        var product_ids=product.get();
-        if(product_ids.length ==0){
-            toastr.error('Please Select A Product First !');
-            return ;
-        }
-        $.ajax({
-           type:'GET',
-           url:url,
-           data:{product_ids},
-           success:function(res){
-               if(res.status=='success'){
-                toastr.success(res.message);
-                window.location.reload();
-            }else{
-                toastr.error('Failed something wrong');
-            }
-           }
-        });
-    });
-    
-    
+
+
+
 })
 </script>
 <?php $__env->stopSection(); ?>
+
 <?php echo $__env->make('backEnd.layouts.master', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\xampp\htdocs\poslogic\resources\views/backEnd/product/index.blade.php ENDPATH**/ ?>
