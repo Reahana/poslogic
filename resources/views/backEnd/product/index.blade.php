@@ -44,7 +44,6 @@
                         <tr>
                             <th style="width:2%"><div class="form-check"><label class="form-check-label"><input type="checkbox" class="form-check-input checkall" value=""></label>
                             <th style="width:2%">SL</th>
-                                    </div></th>
                             <th style="width:10%">Action</th>
                             <th style="width:20%">Name</th>
                             <th style="width:10%">Category</th>
@@ -165,7 +164,7 @@ $(document).ready(function(){
         });
     });
 
-    
+
 
 })
 </script>
