@@ -20,8 +20,9 @@ return new class extends Migration
             $table->integer('category_id');
             $table->text('image')->nullable();
             $table->string('meta_title')->nullable();
-            $table->text('meta_decription')->nullable();
+            $table->text('meta_description')->nullable();
             $table->tinyInteger('status');
+            
             $table->timestamps();
         });
     }
