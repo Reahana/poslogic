@@ -43,7 +43,7 @@
             <div class="col-sm-6">
               <div class="form-group mb-3">
                 <label for="category_id" class="form-label">Categories *</label>
-                <select class="form-control select2 @error('category_id') is-invalid @enderror" name="category_id" value="{{ old('category_id') }}" id="category_id" required>
+                  <select class="form-control form-select select2 @error('category_id') is-invalid @enderror" name="category_id" id="category_id" required>
                   <option value="">Select..</option>
                   @foreach($categories as $category)
                   <option value="{{$category->id}}">{{$category->name}}</option>
@@ -400,15 +400,15 @@
 
             <div class="col-sm-6 mb-3">
               <div class="form-group">
-                <label for="features" class="form-label">Features </label>
-                <textarea name="features" id="features" rows="5" class="form-control @error('features') is-invalid @enderror">{{ old('features') }}</textarea>
+                  <label for="features" class="form-label">Features</label>
+                  <textarea name="features" id="features" rows="5" class="form-control @error('features') is-invalid @enderror" placeholder="Write one feature per line">{{ old('features') }}</textarea>
               </div>
             </div>
             <!-- col end -->
             <div class="col-sm-6 mb-3">
               <div class="form-group">
-                <label for="benefits" class="form-label">Benefits </label>
-                <textarea name="benefits" id="benefits" rows="5" class="form-control @error('benefits') is-invalid @enderror">{{ old('benefits') }}</textarea>
+                  <label for="benefits" class="form-label">Benefits</label>
+                  <textarea name="benefits" id="benefits" rows="5" class="form-control @error('benefits') is-invalid @enderror" placeholder="Write one benefit per line">{{ old('benefits') }}</textarea>
               </div>
             </div>
             <!-- col end -->
