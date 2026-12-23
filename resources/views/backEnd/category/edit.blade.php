@@ -16,8 +16,8 @@
                 <h4 class="page-title">Category Edit</h4>
             </div>
         </div>
-    </div>       
-    <!-- end page title --> 
+    </div>
+    <!-- end page title -->
    <div class="row justify-content-center">
     <div class="col-lg-8">
         <div class="card">
@@ -50,7 +50,7 @@
                         </div>
                     </div>
                     <!-- col-end -->
-                    
+
                     <div class="col-sm-12 mb-3">
                         <div class="form-group">
                             <label for="image" class="form-label">Image *</label>
@@ -125,6 +125,18 @@
                             <span class="invalid-feedback" role="alert">
                 <strong>{{ $message }}</strong>
             </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col-end -->
+                    <div class="col-sm-12">
+                        <div class="form-group mb-3">
+                            <label for="meta_keyword" class="form-label">Meta Keyword (Optional)</label>
+                            <textarea class="form-control @error('meta_keyword') is-invalid @enderror" name="meta_keyword" rows="2" id="meta_keyword">{{ old('meta_keyword', $edit_data->meta_keyword) }}</textarea>
+                            @error('meta_keyword')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
                             @enderror
                         </div>
                     </div>
