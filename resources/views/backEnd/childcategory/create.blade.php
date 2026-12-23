@@ -7,7 +7,7 @@
 @endsection
 @section('content')
 <div class="container-fluid">
-    
+
     <!-- start page title -->
     <div class="row">
         <div class="col-12">
@@ -18,14 +18,14 @@
                 <h4 class="page-title">Childcategory Create</h4>
             </div>
         </div>
-    </div>       
-    <!-- end page title --> 
+    </div>
+    <!-- end page title -->
    <div class="row justify-content-center">
     <div class="col-lg-8">
         <div class="card">
             <div class="card-body">
                 <form action="{{route('childcategories.store')}}" method="POST" class=row data-parsley-validate=""  enctype="multipart/form-data">
-                    @csrf                   
+                    @csrf
 
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
@@ -37,7 +37,7 @@
                                     <option value="">== == == {{ $category->name }} == == ==</option>
                                         @foreach ($category->subcategories as $subcat)
                                             <option value="{{ $subcat->id }}"  >{{ $subcat->subcategoryName }}</option>
-                                            
+
                                         @endforeach
                                     @endforeach
                                 </optgroup>
@@ -54,7 +54,7 @@
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
                             <label for="childcategoryName" class="form-label">Childcategory Name *</label>
-                            <input type="text" id="childcategoryName" class="form-control @error('childcategoryName') is-invalid @enderror" name="childcategoryName" value="{{ old('childcategoryName') }}" id="childcategoryName" required="">
+                            <input type="text" id="childcategoryName" class="form-control @error('childcategoryName') is-invalid @enderror" name="childcategoryName" value="{{ old('childcategoryName') }}"  required="">
                             @error('childcategoryName')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
@@ -63,7 +63,18 @@
                         </div>
                     </div>
                     <!-- col-end -->
-
+                    <div class="col-sm-12">
+                        <div class="form-group mb-3">
+                            <label for="h1_title" class="form-label">H1 Title (ফাঁকা থাকলে Name ব্যবহার হবে)</label>
+                            <input type="text" class="form-control @error('h1_title') is-invalid @enderror" name="h1_title" value="{{ old('h1_title') }}" id="h1_title">
+                            @error('h1_title')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col-end -->
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
                             <label for="meta_title" class="form-label">Meta Title</label>
@@ -75,20 +86,104 @@
                             @enderror
                         </div>
                     </div>
-                   
+
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
-                            <label for="meta_description" class="form-label">Meta Description*</label>
-                            <textarea type="text" class="summernote form-control @error('meta_description') is-invalid @enderror" name="meta_description" rows="6" value="{{ old('meta_description') }}"  id="meta_description"></textarea>
+                            <label for="meta_description" class="form-label">Meta Description* (১৫০-১৬০ অক্ষর)</label>
+                            <textarea class="form-control @error('meta_description') is-invalid @enderror" name="meta_description" rows="3" id="meta_description">{{ old('meta_description') }}</textarea>
                             @error('meta_description')
-                                <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $message }}</strong>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
                             @enderror
                         </div>
                     </div>
-                    
-                  
+                    <!-- col-end -->
+
+                    <div class="col-sm-12">
+                        <div class="form-group mb-3">
+                            <label for="focus_keyword" class="form-label">Focus Keyword</label>
+                            <input type="text" maxlength="150" class="form-control @error('focus_keyword') is-invalid @enderror" name="focus_keyword" value="{{ old('focus_keyword') }}" id="focus_keyword" placeholder="POS Printer Bangladesh">
+                            @error('focus_keyword')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col-end -->
+                    <div class="col-sm-12">
+                        <div class="form-group mb-3">
+                            <label for="meta_keyword" class="form-label">Meta Keyword (Optional)</label>
+                            <textarea class="form-control @error('meta_keyword') is-invalid @enderror" name="meta_keyword" rows="2" id="meta_keyword">{{ old('meta_keyword') }}</textarea>
+                            @error('meta_keyword')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col-end -->
+                    <div class="col-sm-12">
+                        <div class="form-group mb-3">
+                            <label for="secondary_keywords" class="form-label">Secondary Keywords (কমা দিয়ে আলাদা)</label>
+                            <textarea class="form-control @error('secondary_keywords') is-invalid @enderror" name="secondary_keywords" rows="2" id="secondary_keywords">{{ old('secondary_keywords') }}</textarea>
+                            @error('secondary_keywords')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col-end -->
+                    <div class="col-sm-4">
+                        <div class="form-group mb-3">
+                            <label for="meta_robots" class="form-label">Meta Robots</label>
+                            <input type="text" class="form-control @error('meta_robots') is-invalid @enderror" name="meta_robots" value="{{ old('meta_robots', 'index,follow') }}" id="meta_robots">
+                            @error('meta_robots')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col-end -->
+                    <div class="col-sm-4">
+                        <div class="form-group mb-3">
+                            <label for="canonical_url" class="form-label">Canonical URL (সাধারণত ফাঁকা)</label>
+                            <input type="text" class="form-control @error('canonical_url') is-invalid @enderror" name="canonical_url" value="{{ old('canonical_url') }}" id="canonical_url">
+                            @error('canonical_url')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col-end -->
+                    <div class="col-sm-4">
+                        <div class="form-group mb-3">
+                            <label for="og_image" class="form-label">OG Image (শেয়ার ছবি)</label>
+                            <input type="text" class="form-control @error('og_image') is-invalid @enderror" name="og_image" value="{{ old('og_image') }}" id="og_image">
+                            @error('og_image')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col-end -->
+                    <div class="col-sm-12 mb-3">
+                        <div class="form-group">
+                            <label for="page_content" class="form-label">Page Content (পেজের নিচের ৩০০-৭০০ শব্দের লেখা)</label>
+                            <textarea name="page_content" id="page_content" rows="8" class="summernote form-control @error('page_content') is-invalid @enderror">{{ old('page_content') }}</textarea>
+                            @error('page_content')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col end -->
                     <div class="col mb-3">
                         <div class="form-group">
                             <label for="status" class="d-block">Status</label>
@@ -104,8 +199,8 @@
                         </div>
                     </div>
                     <!-- col end -->
-                    
-                    
+
+
                     <div>
                         <input type="submit" class="btn btn-success" value="Submit">
                     </div>
@@ -135,7 +230,7 @@
 </script>
 <script>
     $(".summernote").summernote({
-        placeholder: "Enter Your Text Here",    
+        placeholder: "Enter Your Text Here",
     });
 </script>
 
