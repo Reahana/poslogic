@@ -6,7 +6,7 @@
 <link href="{{asset('public/backEnd')}}/assets/libs/summernote/summernote-lite.min.css" rel="stylesheet" type="text/css" />
 @endsection
 @section('content')
-<div class="container-fluid">    
+<div class="container-fluid">
     <!-- start page title -->
     <div class="row">
         <div class="col-12">
@@ -17,21 +17,21 @@
                 <h4 class="page-title">Subategory Create</h4>
             </div>
         </div>
-    </div>       
-    <!-- end page title --> 
+    </div>
+    <!-- end page title -->
    <div class="row justify-content-center">
     <div class="col-lg-8">
         <div class="card">
             <div class="card-body">
                 <form action="{{route('subcategories.store')}}" method="POST" class=row data-parsley-validate=""  enctype="multipart/form-data">
-                    @csrf                 
+                    @csrf
 
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
                             <label for="category_id" class="form-label">Category *</label>
                              <select class="form-control select2-multiple @error('category_id') is-invalid @enderror" id="category_id" name="category_id" value="{{ old('category_id') }}" data-toggle="select2"  data-placeholder="Choose ..."required>
                                 <optgroup >
-                                    
+
                                     <option value="">Choose..</option>
                                     @foreach($categories as $category)
                                     <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -61,6 +61,19 @@
                     <!-- col-end -->
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
+                            <label for="h1_title" class="form-label">H1 Title (ফাঁকা থাকলে Name ব্যবহার হবে)</label>
+                            <input type="text" class="form-control @error('h1_title') is-invalid @enderror" name="h1_title" value="{{ old('h1_title') }}" id="h1_title">
+                            @error('h1_title')
+                            <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+                            @enderror
+                        </div>
+                    </div>
+                    <!-- col-end -->
+
+                    <div class="col-sm-12">
+                        <div class="form-group mb-3">
                             <label for="meta_title" class="form-label">Meta Title</label>
                             <input type="text" class="form-control @error('meta_title') is-invalid @enderror" name="meta_title" value="{{ old('meta_title') }}" id="meta_title">
                             @error('meta_title')
@@ -70,7 +83,7 @@
                             @enderror
                         </div>
                     </div>
-                   
+
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
                             <label for="meta_description" class="form-label">Meta Description*</label>
@@ -82,8 +95,8 @@
                             @enderror
                         </div>
                     </div>
-                   
-              
+
+
                     <!-- col end -->
                     <div class="col mb-3">
                         <div class="form-group">
@@ -100,8 +113,8 @@
                         </div>
                     </div>
                     <!-- col end -->
-                    
-                    
+
+
                     <div>
                         <input type="submit" class="btn btn-success" value="Submit">
                     </div>
@@ -131,7 +144,7 @@
 </script>
 <script>
     $(".summernote").summernote({
-        placeholder: "Enter Your Text Here",    
+        placeholder: "Enter Your Text Here",
     });
 </script>
 
