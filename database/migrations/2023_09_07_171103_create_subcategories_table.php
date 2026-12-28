@@ -19,8 +19,8 @@ return new class extends Migration
             $table->string('slug');
             $table->integer('category_id');
             $table->text('image')->nullable();
-            $table->string('meta_title')->nullable();
-            $table->text('meta_description')->nullable();
+            $table->string('meta_title', 191)->nullable();
+            $table->longText('meta_description')->nullable();
             $table->tinyInteger('status');
             // NEW: SEO fields (একসাথে)
             $table->string('h1_title')->nullable();

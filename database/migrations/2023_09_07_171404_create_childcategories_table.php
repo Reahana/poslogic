@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('childcategoryName', 255)->default('text');
             $table->string('slug', 255)->default('text');
             $table->integer('subcategory_id')->unsigned()->default(0);
-            $table->string('meta_title')->nullable();
-            $table->text('meta_description')->nullable();       // CHANGED: বানান ঠিক
+            $table->string('meta_title', 191)->nullable();
+            $table->longText('meta_description')->nullable();
             $table->tinyInteger('status');
 
             // NEW: SEO fields (একসাথে)

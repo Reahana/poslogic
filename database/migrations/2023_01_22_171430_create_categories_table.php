@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('slug');
             $table->integer('parent_id')->default('0');
             $table->string('image')->default('public/uploads/category/default.png');
-            $table->string('meta_title')->nullable();
+            $table->string('meta_title', 191)->nullable();
             $table->text('meta_description')->nullable();
             $table->tinyInteger('status');
             $table->integer('front_view')->nullable();
