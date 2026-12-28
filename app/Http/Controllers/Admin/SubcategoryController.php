@@ -121,8 +121,8 @@ class SubcategoryController extends Controller
 
 
 
-        $input['slug'] = strtolower(preg_replace('/\s+/', '-', $request->subcategoryName));
-        $input['slug'] = str_replace('/', '', $input['slug']);
+//        $input['slug'] = strtolower(preg_replace('/\s+/', '-', $request->subcategoryName));
+//        $input['slug'] = str_replace('/', '', $input['slug']);
         $input['status'] = $request->status?1:0;
         $input['meta_robots'] = $request->meta_robots ?: 'index,follow';   // NEW
         $update_data->update($input);

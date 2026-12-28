@@ -21,7 +21,7 @@ class Product extends Model
     public function getRouteKeyName() {
         return 'slug';
     }
-
+//new code image & images
     public function image()
     {
         return $this->hasOne(Productimage::class, 'product_id')
@@ -35,15 +35,8 @@ class Product extends Model
             ->select('id', 'image', 'alt_text', 'title', 'width', 'height', 'sort_order', 'product_id')
             ->orderBy('sort_order');
     }
+//new code end
 
-//    public function image()
-//    {
-//        return $this->hasOne(Productimage::class, 'product_id')->select('id','image','product_id');
-//    }
-//    public function images()
-//    {
-//        return $this->hasMany(Productimage::class, 'product_id')->select('id','image','product_id');
-//    }
     public function reviews()
     {
         return $this->hasMany(Review::class, 'product_id')->select('id');
@@ -72,7 +65,7 @@ class Product extends Model
     {
         return $this->belongsToMany('App\Models\Color','productcolors')->withTimestamps();
     }
-    
+
     public function prosizes()
     {
         return $this->hasMany('App\Models\Productsize');
@@ -81,7 +74,7 @@ class Product extends Model
     {
         return $this->hasMany('App\Models\Productcolor');
     }
-    
+
      public function prosize()
     {
         return $this->hasOne(Productsize::class, 'product_id');
