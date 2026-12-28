@@ -222,12 +222,7 @@
 <script src="{{asset('public/backEnd/')}}/assets/js/pages/form-advanced.init.js"></script>
 <script src="{{asset('public/backEnd/')}}/assets/js/switchery.min.js"></script>
 <script src="{{asset('public/backEnd/')}}/assets/libs//summernote/summernote-lite.min.js"></script>
-<script>
-    $(document).ready(function(){
-        var elem = document.querySelector('.js-switch');
-        var init = new Switchery(elem);
-    });
-</script>
+
 <script>
     $(".summernote").summernote({
         placeholder: "Enter Your Text Here",
