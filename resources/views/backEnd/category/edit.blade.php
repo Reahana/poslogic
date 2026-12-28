@@ -90,19 +90,7 @@
                         </div>
                     </div>
                     <!-- col-end -->
-                    <!-- old meta description -->
-                    {{--<div class="col-sm-12">--}}
-                        {{--<div class="form-group mb-3">--}}
-                            {{--<label for="meta_description" class="form-label">Meta Description</label>--}}
-                            {{--<textarea class="summernote form-control @error('meta_description')  is-invalid @enderror" name="meta_description" rows="6"  id="meta_description" >{!!$edit_data->meta_description!!}</textarea>--}}
-                            {{--@error('meta_description')--}}
-                                {{--<span class="invalid-feedback" role="alert">--}}
-                                    {{--<strong>{{ $message }}</strong>--}}
-                                {{--</span>--}}
-                            {{--@enderror--}}
-                        {{--</div>--}}
-                    {{--</div>--}}
-                    <!-- col-end -->
+                 
 
                     <div class="col-sm-12">
                         <div class="form-group mb-3">
