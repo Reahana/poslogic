@@ -14,7 +14,7 @@
                 <div class="page-title-right">
                     <a href="{{route('subcategories.index')}}" class="btn btn-primary rounded-pill">Manage</a>
                 </div>
-                <h4 class="page-title">Subategory Create</h4>
+                <h4 class="page-title">Subcategory Create</h4>
             </div>
         </div>
     </div>
